@@ -2,10 +2,10 @@
 import logging
 from pathlib import Path
 
-from compliance_rag.eval.harness import load_eval_set
-from compliance_rag.eval.scoring import emitted_tags
-from compliance_rag.generate import generate_answer, render_citation
-from compliance_rag.llm.factory import build_llm
+from regcite.eval.harness import load_eval_set
+from regcite.eval.scoring import emitted_tags
+from regcite.generation.generate import generate_answer, render_citation
+from regcite.llm.factory import build_llm
 
 logging.basicConfig(level=logging.INFO)
 

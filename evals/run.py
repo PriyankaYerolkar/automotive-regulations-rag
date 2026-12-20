@@ -3,15 +3,12 @@ import os
 import json
 import logging
 import re
-import sys
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from compliance_rag.eval.harness import EvalItem, ModelReport, load_eval_set, run_model
+from regcite.eval.harness import EvalItem, ModelReport, load_eval_set, run_model
 
 logging.basicConfig(level=logging.INFO)
 

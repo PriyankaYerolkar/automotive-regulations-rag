@@ -18,8 +18,8 @@ import re
 
 import gradio as gr
 
-from src.compliance_rag.generate import render_citation
-from src.compliance_rag.pipeline import QueryResult, answer_with_sources
+from regcite.generation.generate import render_citation
+from regcite.pipeline import QueryResult, answer_with_sources
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 logger = logging.getLogger("regcite.app")

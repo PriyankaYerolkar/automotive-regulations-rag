@@ -30,11 +30,34 @@ Example output:
 ```bash
 git clone https://github.com/PriyankaYerolkar/automotive-regulations-rag.git
 cd automotive-regulations-rag
-uv sync --extra dev
+uv sync --extra dev --extra app
 uv run pytest
 ```
 
-To try the tool itself, use the live demo above. Running the full pipeline locally also requires building the vector index (parse + embed) and setting `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` — see `.env.example`.
+To try the tool itself, use the live demo above. To run the full pipeline locally, set `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` (see `.env.example`), put the source PDF in `data/raw/` (see `data/raw/SOURCES.md`), then:
+
+```bash
+make parse   # PDF -> chunks JSON
+make index   # chunks -> Chroma vector index
+make app     # launch the Gradio demo
+```
+
+## Project layout
+
+```
+src/regcite/
+├── ingest/       parse_fmvss.py   PDF -> hierarchical chunks
+├── index/        embed_index.py   embeddings -> Chroma
+├── retrieval/    retrieve.py      top-k + MMR rerank
+├── generation/   generate.py      answer + code-rendered citations
+├── llm/          provider clients (Anthropic)
+├── eval/         harness + scoring
+├── config.py     settings
+└── pipeline.py   end-to-end query
+app.py            Gradio demo
+scripts/          smoke tests and audits
+evals/            eval runner and sample eval set
+```
 
 ## How it works
 

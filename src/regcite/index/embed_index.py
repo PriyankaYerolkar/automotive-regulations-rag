@@ -28,8 +28,8 @@ logger = logging.getLogger("embed_index")
 
 # Load the project's .env explicitly with override=True so a stale shell-level
 # OPENAI_API_KEY cannot shadow the real key (same fix as pipeline.py). __file__
-# is src/embed_index.py, so parents[1] is the project root that holds .env.
-load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
+# is src/regcite/index/embed_index.py, so parents[3] is the project root that holds .env.
+load_dotenv(Path(__file__).resolve().parents[3] / ".env", override=True)
 
 MODEL = "text-embedding-3-small"  # 1536-dim; needs no query/passage prefix
 EMBED_BATCH = 256  # inputs per API call (limit is 2048 / 8191 tok)
@@ -182,6 +182,11 @@ def _build_parser() -> argparse.ArgumentParser:
     return p
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Command-line entry point."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     run(_build_parser().parse_args())
+
+
+if __name__ == "__main__":
+    main()
