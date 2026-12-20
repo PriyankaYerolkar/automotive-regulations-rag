@@ -96,3 +96,6 @@ qdrant_storage/
 evals/runs/
 evals/v1_eval_set.json
 evals/*.bak*
+
+# Assembled Hugging Face Space folder
+build/

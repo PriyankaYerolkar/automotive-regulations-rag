@@ -59,6 +59,17 @@ scripts/          smoke tests and audits
 evals/            eval runner and sample eval set
 ```
 
+## Deploying the Hugging Face Space
+
+The Space is a flat folder (`app.py`, `regcite/`, `requirements.txt`, `README.md`, `data/chroma/`). Build it from this repo:
+
+```bash
+make index            # build data/chroma if you have not
+make space-build      # assembles build/space/
+```
+
+Then push `build/space/` to the Space repo (`git clone https://huggingface.co/spaces/Priyerolkar/regcite`, copy the folder contents in, commit, push). Keep `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` as Space secrets. After changing dependencies run `make space-requirements`; CI fails if `space/requirements.txt` drifts from `uv.lock`.
+
 ## How it works
 
 A standard RAG pipeline tuned for regulatory documents. The source PDF is parsed into paragraph-level chunks that keep their section number, page, and effective date as metadata; a question is embedded, the nearest chunks are retrieved and reranked toward relevance, and the model answers using only those chunks.

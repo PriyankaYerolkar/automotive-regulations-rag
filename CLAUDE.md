@@ -117,7 +117,9 @@ Every generated answer cites the specific supporting paragraph:
 - Functions ≤ 50 lines; refactor if longer
 - Public functions need Google-style docstrings
 - Tests in `tests/` mirror `src/` structure; one assertion per test where reasonable
-- Dependency management via uv or poetry — no `requirements.txt`
+- Dependency management via uv or poetry — no `requirements.txt`, with one exception:
+  `space/requirements.txt` is generated from `uv.lock` for the Hugging Face Space only
+  (`make space-requirements`); never edit it by hand
 
 ---
 

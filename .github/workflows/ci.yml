@@ -35,3 +35,9 @@ jobs:
 
       - name: Run tests
         run: uv run pytest
+
+      - name: Check Space requirements are in sync with uv.lock
+        if: matrix.python-version == '3.12'
+        run: |
+          uv export --no-hashes --no-dev --no-emit-project --format requirements-txt -o /tmp/req.txt
+          grep -v '^#' /tmp/req.txt | diff - <(grep -v '^#' space/requirements.txt)
