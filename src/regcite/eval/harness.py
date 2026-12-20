@@ -3,7 +3,7 @@ import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..generate import Chunk, generate_answer
+from ..generation.generate import Chunk, generate_answer
 from ..llm.factory import build_llm
 from .scoring import bait_hallucinated, citation_score, faithfulness
 

@@ -2,9 +2,9 @@ import logging
 import re
 from dataclasses import dataclass
 
-from .config import settings
-from .llm.base import LLMClient
-from .llm.factory import build_llm
+from ..config import settings
+from ..llm.base import LLMClient
+from ..llm.factory import build_llm
 
 logger = logging.getLogger(__name__)
 

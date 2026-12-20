@@ -7,17 +7,17 @@ This module is the single entry point for answering a compliance question.
 It wires retrieve_chunks() -> generate_answer() and owns nothing else.
 
 Usage (CLI):
-    python -m src.compliance_rag.pipeline \\
+    python -m regcite.pipeline \\
         "What is the HIC limit under FMVSS 571.208?"
 
 Usage (module):
-    from src.compliance_rag.pipeline import answer
+    from regcite.pipeline import answer
     result = answer("What is the HIC limit under FMVSS 571.208?")
     print(result)
 
     # When you also need the retrieved chunks (e.g. to render a source panel
     # in the demo UI), use answer_with_sources() instead:
-    from src.compliance_rag.pipeline import answer_with_sources
+    from regcite.pipeline import answer_with_sources
     res = answer_with_sources("What is the HIC limit under FMVSS 571.208?")
     print(res.answer)
     for c in res.chunks:
@@ -29,7 +29,6 @@ from __future__ import annotations
 import argparse
 import logging
 import os
-import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -37,8 +36,8 @@ import chromadb
 from dotenv import load_dotenv
 
 from .config import settings
-from .generate import Chunk, generate_answer
-from .retrieve import retrieve_chunks
+from .generation.generate import Chunk, generate_answer
+from .retrieval.retrieve import retrieve_chunks
 
 # Load the project's .env explicitly so a stale parent-directory .env or a
 # stale session env var cannot shadow the real keys. override=True makes the
@@ -69,15 +68,8 @@ class QueryResult:
 
 def _get_embedder():  # type: ignore[return]
     """Lazy import so the module loads without OPENAI_API_KEY in test contexts."""
-    # embed_index.py lives at src/embed_index.py (flat, Phase 2 layout).
-    # When running as `python -m src.compliance_rag.pipeline` the project root
-    # is on sys.path, so `src` is importable as a package.
-    try:
-        from src.embed_index import OpenAIEmbedder  # type: ignore[import]
-    except ModuleNotFoundError:
-        # Fallback for shells where src/ is on sys.path directly.
-        sys.path.insert(0, "src")
-        from embed_index import OpenAIEmbedder  # type: ignore[import]
+    from .index.embed_index import OpenAIEmbedder
+
     return OpenAIEmbedder()
 
 

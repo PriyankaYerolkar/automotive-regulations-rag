@@ -5,7 +5,7 @@ generate_answer() in generate.py).
 
 Usage (module):
     from src.automotive_rag.retrieve import retrieve_chunks
-    from src.automotive_rag.embed_index import OpenAIEmbedder
+    from regcite.index.embed_index import OpenAIEmbedder
     import chromadb
 
     embed = OpenAIEmbedder()
@@ -28,7 +28,7 @@ from typing import Protocol
 
 import chromadb
 
-from src.compliance_rag.generate import Chunk
+from regcite.generation.generate import Chunk
 
 logger = logging.getLogger(__name__)
 
@@ -292,7 +292,7 @@ def _cli() -> None:
         raise SystemExit("OPENAI_API_KEY is not set — see .env.example")
 
     # Import here so the module is usable without embed_index on the path.
-    from embed_index import OpenAIEmbedder  # type: ignore[import]
+    from regcite.index.embed_index import OpenAIEmbedder
 
     embedder = OpenAIEmbedder()
     client = chromadb.PersistentClient(path=args.persist)

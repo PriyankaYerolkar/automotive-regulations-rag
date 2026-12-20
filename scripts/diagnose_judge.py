@@ -7,19 +7,17 @@ Run from the project root:
 
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "src"))
+ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(ROOT / ".env", override=True)
 
-from compliance_rag.eval.harness import load_eval_set       # noqa: E402
-from compliance_rag.eval.scoring import _JUDGE_SYSTEM, _TAG_RE  # noqa: E402
-from compliance_rag.generate import DISCLAIMER, generate_answer  # noqa: E402
-from compliance_rag.llm.factory import build_llm             # noqa: E402
+from regcite.eval.harness import load_eval_set       # noqa: E402
+from regcite.eval.scoring import _JUDGE_SYSTEM, _TAG_RE  # noqa: E402
+from regcite.generation.generate import DISCLAIMER, generate_answer  # noqa: E402
+from regcite.llm.factory import build_llm             # noqa: E402
 
 EVAL_PATH = ROOT / "evals" / "v1_eval_set.json"
 

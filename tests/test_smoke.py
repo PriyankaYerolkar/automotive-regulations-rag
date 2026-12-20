@@ -1,11 +1,17 @@
 """Smoke tests — confirm the package imports and basic plumbing works."""
 
-from automotive_regulations_rag import __version__, hello
+import regcite
+from regcite.config import settings
+from regcite.generation.generate import DISCLAIMER
 
 
 def test_version_is_set() -> None:
-    assert __version__ == "0.1.0"
+    assert regcite.__version__ == "0.1.0"
 
 
-def test_hello_returns_alive_message() -> None:
-    assert hello() == "automotive-regulations-rag scaffold is alive"
+def test_disclaimer_present() -> None:
+    assert "not legal advice" in DISCLAIMER.lower()
+
+
+def test_settings_defaults() -> None:
+    assert settings.top_k == 5

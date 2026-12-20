@@ -16,9 +16,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # Explicit-path, override=True load — the rule from the env-shadowing incident.
-load_dotenv(Path(__file__).resolve().parent / ".env", override=True)
+load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=True)
 
-from src.compliance_rag.generate import Chunk, generate_answer, render_citation
+from regcite.generation.generate import Chunk, generate_answer, render_citation
 
 EVAL_PATH = Path("evals/v1_eval_set.json")
 REFUSAL = "I could not find this in the retrieved documents."

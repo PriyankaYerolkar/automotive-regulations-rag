@@ -22,10 +22,10 @@ from dotenv import load_dotenv
 
 # Load .env from the project root so the keys are present (pipeline.py also
 # loads it on import; override=True makes the file authoritative).
-load_dotenv(Path(__file__).resolve().parent / ".env", override=True)
+load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=True)
 
-from src.compliance_rag.generate import render_citation  # noqa: E402
-from src.compliance_rag.pipeline import answer_with_sources  # noqa: E402
+from regcite.generation.generate import render_citation  # noqa: E402
+from regcite.pipeline import answer_with_sources  # noqa: E402
 
 IN_SCOPE = [
     "What is the HIC limit under FMVSS 571.208?",

@@ -412,6 +412,11 @@ def _build_parser() -> argparse.ArgumentParser:
     return p
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Command-line entry point."""
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     run(_build_parser().parse_args())
+
+
+if __name__ == "__main__":
+    main()
